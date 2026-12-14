@@ -288,11 +288,24 @@ function createPDF() {
     doc.setFontSize(9);
     doc.setTextColor(100, 100, 100);
 
-    doc.text(
-      form.path,
-      20, y + 8,
-      { maxWidth: width }
-    );
+const fileUrl = "file:///" +
+  form.path.replace(/\\/g, "/");
+
+doc.setTextColor(0, 102, 204);
+
+doc.textWithLink(
+  form.name,
+  20, y,
+  { url: fileUrl }
+);
+
+doc.setTextColor(100, 100, 100);
+
+doc.text(
+  form.path,
+  20, y + 8,
+  { maxWidth: width }
+);
 
     doc.setDrawColor(220, 225, 230);
     doc.line(20, y + 13, 190, y + 13);
