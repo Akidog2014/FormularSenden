@@ -1,0 +1,398 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formular Manager</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #f1f4f8;
+  color: #263445;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #183b60;
+  color: white;
+  padding: 25px;
+}
+
+header h1 { margin: 0; font-size: 25px; }
+header p { margin-bottom: 0; color: #d8e6f5; }
+
+main {
+  max-width: 850px;
+  margin: 25px auto;
+  padding: 0 15px;
+}
+
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px #0000000c;
+}
+
+h2 { font-size: 19px; margin-top: 0; }
+
+.form-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid #edf0f3;
+}
+
+.form-row:last-child { border: 0; }
+
+.form-row input {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.details { flex: 1; min-width: 0; }
+.details strong { display: block; }
+.details small { color: #718096; }
+
+button {
+  border: 0;
+  padding: 13px 17px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 15px;
+  margin: 4px;
+}
+
+.mail {
+  background: #16834b;
+  color: white;
+  width: 100%;
+  margin: 10px 0;
+}
+
+.muted { color: #718096; font-size: 13px; }
+
+footer {
+  text-align: center;
+  color: #8995a3;
+  padding: 20px;
+  font-size: 12px;
+}
+
+@media(max-width:520px) {
+  .card { padding: 16px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>📋 Formular Manager</h1>
+  <p>Dokumente auswählen und versenden</p>
+</header>
+
+<main>
+
+<section class="card">
+  <h2>Meine Formulare und Dokumente</h2>
+  <p class="muted">
+    Wähle die gewünschten Dokumente aus.
+  </p>
+
+  <div id="formList"></div>
+
+  <p id="count" class="muted">0 Dokumente ausgewählt</p>
+</section>
+
+<section class="card">
+  <h2>E-Mail versenden</h2>
+
+  <label for="recipient">Empfänger (optional)</label>
+  <input id="recipient"
+    type="email"
+    placeholder="empfaenger@firma.ch"
+    style="width:100%;padding:12px;margin:10px 0">
+
+  <label for="subject">Betreff</label>
+  <input id="subject"
+    value="Gewünschte Formulare"
+    style="width:100%;padding:12px;margin:10px 0">
+
+  <button class="mail" onclick="sendMail()">
+    ✉️ E-Mail erstellen
+  </button>
+
+  <p class="muted">
+    Es wird eine PDF-Dokumentenübersicht erstellt
+    und als Anhang an deine E-Mail übergeben.
+  </p>
+</section>
+
+</main>
+
+<footer>
+  Formular Manager · Version 3.0
+</footer>
+
+<script>
+
+// ===================================
+// HIER DEINE DOKUMENTE EINTRAGEN
+// ===================================
+
+const forms = [
+  {
+    id: 1,
+    name: "Offizialformular",
+    path: "Y:\\Marco\\Anleitungen\\Dolby Surround System einstellen.docx",
+    selected: false
+  },
+  {
+    id: 2,
+    name: "Personalienblatt",
+    path: "Y:\\Marco\\Anleitungen\\Personalienblatt.docx",
+    selected: false
+  },
+  {
+    id: 3,
+    name: "Gesundheitsformular",
+    path: "Y:\\Marco\\Anleitungen\\Gesundheitsformular.pdf",
+    selected: false
+  },
+  {
+    id: 4,
+    name: "Einverständniserklärung",
+    path: "Y:\\Marco\\Anleitungen\\Einverstaendnis.docx",
+    selected: false
+  }
+];
+
+// ===================================
+// FORMULARLISTE
+// ===================================
+
+function render() {
+  const list = document.getElementById("formList");
+  list.innerHTML = "";
+
+  forms.forEach(form => {
+
+    const row = document.createElement("div");
+    row.className = "form-row";
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = form.selected;
+
+    checkbox.addEventListener("change", () => {
+      form.selected = checkbox.checked;
+      updateCount();
+    });
+
+    const details = document.createElement("div");
+    details.className = "details";
+
+    const title = document.createElement("strong");
+    title.textContent = form.name;
+
+    const fileType = document.createElement("small");
+    fileType.textContent =
+      form.path.toLowerCase().endsWith(".docx")
+        ? "Word-Dokument"
+        : "PDF-Dokument";
+
+    details.append(title, fileType);
+    row.append(checkbox, details);
+    list.append(row);
+  });
+
+  updateCount();
+}
+
+function updateCount() {
+  const count = forms.filter(f => f.selected).length;
+
+  document.getElementById("count").textContent =
+    count + " Dokument(e) ausgewählt";
+}
+
+function getSelected() {
+  return forms.filter(f => f.selected);
+}
+
+// ===================================
+// PDF ERSTELLEN
+// ===================================
+
+function createPDF() {
+
+  const selected = getSelected();
+
+  if (!selected.length) {
+    alert("Bitte zuerst Formulare auswählen.");
+    return null;
+  }
+
+  if (!window.jspdf) {
+    alert("Die PDF-Bibliothek konnte nicht geladen werden.");
+    return null;
+  }
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+
+  const width = 190;
+
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(18);
+
+  doc.text("Dokumentenübersicht", 20, 25);
+
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(10);
+
+  doc.text(
+    "Erstellt am: " + new Date().toLocaleDateString("de-CH"),
+    20, 35
+  );
+
+  let y = 52;
+
+  selected.forEach((form, index) => {
+
+    if (y > 270) {
+      doc.addPage();
+      y = 25;
+    }
+
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(12);
+    doc.setTextColor(30, 50, 75);
+
+    doc.text(
+      (index + 1) + ". " + form.name,
+      20, y
+    );
+
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(9);
+    doc.setTextColor(100, 100, 100);
+
+    doc.text(
+      form.path,
+      20, y + 8,
+      { maxWidth: width }
+    );
+
+    doc.setDrawColor(220, 225, 230);
+    doc.line(20, y + 13, 190, y + 13);
+
+    y += 25;
+  });
+
+  return doc;
+}
+
+// ===================================
+// E-MAIL MIT PDF-ANHANG
+// ===================================
+
+async function sendMail() {
+
+  const selected = getSelected();
+
+  if (!selected.length) {
+    alert("Bitte zuerst Formulare auswählen.");
+    return;
+  }
+
+  const subject =
+    document.getElementById("subject").value;
+
+  const recipient =
+    document.getElementById("recipient").value.trim();
+
+  const doc = createPDF();
+
+  if (!doc) return;
+
+  const pdfBlob = doc.output("blob");
+
+  const pdfFile = new File(
+    [pdfBlob],
+    "Dokumentenuebersicht.pdf",
+    { type: "application/pdf" }
+  );
+
+  const body =
+    "Guten Tag,\n\n" +
+    "Im Anhang findest du die gewünschte Dokumentenübersicht.\n\n" +
+    "Freundliche Grüsse";
+
+  // iPhone / Safari: PDF direkt an Mail übergeben
+
+  if (
+    navigator.canShare &&
+    navigator.canShare({ files: [pdfFile] }) &&
+    navigator.share
+  ) {
+
+    try {
+
+      await navigator.share({
+        files: [pdfFile],
+        title: subject,
+        text: body
+      });
+
+    } catch (error) {
+
+      if (error.name !== "AbortError") {
+        alert("Das Teilen der PDF-Datei ist fehlgeschlagen.");
+      }
+
+    }
+
+    return;
+  }
+
+  // Ausweichlösung: PDF herunterladen
+
+  const url = URL.createObjectURL(pdfBlob);
+
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "Dokumentenuebersicht.pdf";
+
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+
+  URL.revokeObjectURL(url);
+
+  alert(
+    "Die PDF wurde heruntergeladen. " +
+    "Bitte öffne sie über die Teilen-Funktion und wähle Mail."
+  );
+}
+
+// ===================================
+// START
+// ===================================
+
+render();
+
+</script>
+
+</body>
+</html>
