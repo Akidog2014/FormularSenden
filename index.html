@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Formular Manager</title>
+<title>Formular Manager 1.0</title>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
 
@@ -199,95 +199,388 @@ const forms = [
 
   {
     id: 1,
-    name: "Formular Antragsdelikte",
+    name: "1-Formular Antragsdelikte",
     path: "V:\Zusammengefasste Vorlagen\Formular für Antragsdelikte_ab 01.01.2026.docx",
     selected: false
   },
 
   {
     id: 2,
-    name: "Formular Offizialdelikte",
+    name: "2-Formular Offizialdelikte",
     path: "V:\Zusammengefasste Vorlagen\Formular für Offizialdelikte_ab 01.01.2026.docx",
     selected: false
   },
 
   {
     id: 3,
-    name: "Einvernahme Beschuldigter",
+    name: "3-Einvernahme Beschuldigter",
     path: "V:\Zusammengefasste Vorlagen\Pol Einvernahme Beschuldigter [Druckvorlage].dotx",
     selected: false
   },
 
   {
     id: 4,
-    name: "Einvernahme Auskunftsperson",
+    name: "4-Einvernahme Auskunftsperson",
     path: "V:\Zusammengefasste Vorlagen\Pol Einvernahme Auskunftsperson [Druckvorlage].dotx",
     selected: false
   },
 
   {
     id: 5,
-    name: "Einvernahme Opfer",
+    name: "4-Einvernahme Opfer",
     path: "V:\Zusammengefasste Vorlagen\Pol Einvernahme Auskunftsperson Opfer [Druckvorlage].dotx",
     selected: false
   },
 
   {
     id: 6,
-    name: "Einvernahme Jugendliche",
+    name: "5-Einvernahme Jugendliche",
     path: "V:\Zusammengefasste Vorlagen\Pol Einvernahme beschuldigte Jugendliche [Druckvorlage].dotx",
     selected: false
   },
 
     {
     id: 7,
-    name: "Fortsetzungsblatt Einvernahme",
+    name: "3-5 - Fortsetzungsblatt Einvernahme",
     path: "V:\Zusammengefasste Vorlagen\Pol Einvernahme Fortsetzungsblatt [Druckvorlage].dotx",
     selected: false
   },
 
     {
     id: 8,
-    name: "Abklärungen finanzielle Verhältnisse",
+    name: "6-Abklärungen finanzielle Verhältnisse",
     path: "V:\Zusammengefasste Vorlagen\Pol Einvernahme Beschuldigter finanz. Verhält. [Druckvorlage].dotx",
     selected: false
   },
 
     {
     id: 9,
-    name: "Mündliche Rechtsbelehrung",
+    name: "7-Mündliche Rechtsbelehrung",
     path: "V:\Lupol\Beiblatt Rechtsbelehrung mündliche Einvernahme.pdf",
     selected: false
   },
 
     {
     id: 10,
-    name: "AgT Formular (Aussergewöhnlicher Todesfall)",
+    name: "8-AgT Formular (Aussergewöhnlicher Todesfall)",
     path: "V:\Zusammengefasste Vorlagen\AGT Erhebungsformular.dotx",
     selected: false
   },
 
     {
     id: 11,
-    name: "AgP Formular (Abgängige Person)",
+    name: "9-AgP Formular (Abgängige Person)",
     path: "V:\Anleitungen\AgP\AgP Meldeformular Polizei.dotx",
     selected: false
   },
 
 {
     id: 12,
-    name: "Öffentlichkeitsfahndung Ermächtigung",
+    name: "9-Öffentlichkeitsfahndung Ermächtigung",
     path: "V:\Anleitungen\AgP\Öffentlichgkeitsfahndung Ermächtigung.dotx",
     selected: false
   },
 
 {
     id: 13,
-    name: "Entbindungserklärung Arztgeheimnis",
+    name: "10-Entbindungserklärung Arztgeheimnis",
     path: "V:\Zusammengefasste Vorlagen\Entbindungserklärung Arztgeheimnis.dotx",
     selected: false
   },
-  
+
+  {
+    id: 14,
+    name: "14-Sicherstellung Fahrzeug",
+    path: "",
+    selected: false
+  },
+
+  {
+    id: 15,
+    name: "15-Beschlagnahmung Waffen",
+    path: "",
+    selected: false
+  },
+
+  {
+    id: 16,
+    name: "16-Beschlagnahmung Waffen",
+    path: "V:\Zusammengefasste Vorlagen\Verzichtserklaerung.pdf",
+    selected: false
+  },
+
+  {
+    id: 17,
+    name: "17-Mikrospurenblatt",
+    path: "V:\Lupol\Mikrospurenblatt [08.24].dotx",
+    selected: false
+  },
+
+  {
+    id: 18,
+    name: "EUP",
+    path: "V:\Lupol\DNA Kontaktzonen an Kleidern [04.13].dotx",
+    selected: false
+  },
+
+  {
+    id: 19,
+    name: "DNA Kontaktzonen",
+    path: "V:\Lupol\DNA Kontaktzonen an Kleidern [04.13].dotx",
+    selected: false
+  },
+
+    {
+    id: 20,
+    name: "20-Fehlalarme Formular",
+    path: "V:\Lupol\Hinweis Fehlalarm.dotx",
+    selected: false
+  },
+
+    {
+    id: 21,
+    name: "21-Diverse Ablaufschme B-/C-Terror",
+    path: "",
+    selected: false
+  },
+
+    {
+    id: 22,
+    name: "22-Sicherstellung von Gegenständen",
+    path: "V:\Lupol\Sicherstellung von Gegenständen.pdf",
+    selected: false
+  },
+
+    {
+    id: 23,
+    name: "25-Sicherstellung Datenträger",
+    path: "",
+    selected: false
+  },
+
+    {
+    id: 24,
+    name: "ETC-Fromulare",
+    path: "",
+    selected: false
+  },
+
+{
+    id: 25,
+    name: "27-BM-Verzichtserklärung",
+    path: "V:\Lupol\Verzichtserklärung geringfügige Menge Cannabis.pdf",
+    selected: false
+  },
+
+{
+    id: 26,
+    name: "IES-Formulare",
+    path: "C:\Users\wuees\AppData\Local\Microsoft\Windows\INetCache\Content.Outlook\FYRIT39X\IES-Formulare (Personendaten).pdf",
+    selected: false
+  },
+
+  {
+    id: 27,
+    name: "Mängelliste",
+    path: "",
+    selected: false
+  },
+
+  {
+    id: 28,
+    name: "Hinweiszettel",
+    path: "",
+    selected: false
+  },
+
+  {
+    id: 29,
+    name: "Sitzüberzug (Spurenschutz)",
+    path: "",
+    selected: false
+  },
+
+  {
+    id: 30,
+    name: "Einsatzunterstützungsjournale",
+    path: "C:\Users\wuees\AppData\Local\Microsoft\Windows\INetCache\Content.Outlook\FYRIT39X\Unterlagen für Fahrzeug.pdf",
+    selected: false
+  },
+
+  {
+    id: 31,
+    name: "Verzichtserklärung Alkohol",
+    path: "C:\Users\wuees\AppData\Local\Microsoft\Windows\INetCache\Content.Outlook\FYRIT39X\Verzichtserklärung Alkohol.pdf",
+    selected: false
+  },
+
+  {
+    id: 32,
+    name: "Etiketten UWE",
+    path: "",
+    selected: false
+  },
+
+    {
+    id: 33,
+    name: "Broschüre EBD",
+    path: "",
+    selected: false
+  },
+
+    {
+    id: 34,
+    name: "1-Durchsuchung- und Beschlagnahmeprotokoll (HD-Mappe)",
+    path: "",
+    selected: false
+  },
+
+    {
+    id: 35,
+    name: "2-Verzeichnis der Beschlagnahmungen (HD-Mappe)",
+    path: "",
+    selected: false
+  },
+
+    {
+    id: 36,
+    name: "3-Verzeichnis der Zufallsfunde (HD-Mappe)",
+    path: "",
+    selected: false
+  },
+
+    {
+    id: 37,
+    name: "4-Amtliches Siegel (HD-Mappe)",
+    path: "",
+    selected: false
+  },
+
+    {
+    id: 38,
+    name: "5-Elcosafe (HD-Mappe)",
+    path: "",
+    selected: false
+  },
+
+    {
+    id: 39,
+    name: "5-Elcosafe (HD-Mappe)",
+    path: "",
+    selected: false
+  },
+
+    {
+    id: 40,
+    name: "6-Etiketten farbig (HD-Mappe)",
+    path: "",
+    selected: false
+  },
+
+    {
+    id: 41,
+    name: "7-Minigrip div. (HD-Mappe)",
+    path: "",
+    selected: false
+  },
+
+    {
+    id: 42,
+    name: "8-Siegelungsetiketten (HD-Mappe)",
+    path: "",
+    selected: false
+  },
+
+    {
+    id: 43,
+    name: "9-Rechtsbelehrung Hausdurchsuchung (HD-Mappe)",
+    path: "V:\Lupol\Rechtsbelehrung Hausdurchsuchung [Handformular].dotx",
+    selected: false
+  },
+
+      {
+    id: 44,
+    name: "10-Ladekabel (HD-Mappe)",
+    path: "",
+    selected: false
+  },
+
+      {
+    id: 45,
+    name: "1-Interventionsbericht (Mappe Häusliche Gewalt)",
+    path: "V:\Zusammengefasste Vorlagen\Häusliche Gewalt - Interventionsbericht.dotx",
+    selected: false
+  },
+
+        {
+    id: 46,
+    name: "2-OHG (Mappe Häusliche Gewalt)",
+    path: "V:\Zusammengefasste Vorlagen\OHG_deutsch.pdf",
+    selected: false
+  },
+
+        {
+    id: 47,
+    name: "3-Meldeformular Opferhilfe (Mappe Häusliche Gewalt)",
+    path: "V:\Zusammengefasste Vorlagen\OHG_Meldeformular.dotx",
+    selected: false
+  },
+
+        {
+    id: 48,
+    name: "4-Wegweisung und Betretungsverbot (Mappe Häusliche Gewalt)",
+    path: "V:\Zusammengefasste Vorlagen\Häusliche Gewalt - Wegweisung und Betretungsverbot.dotx",
+    selected: false
+  },
+
+        {
+    id: 49,
+    name: "5-Checklisten (Mappe Häusliche Gewalt)",
+    path: "",
+    selected: false
+  },
+
+        {
+    id: 50,
+    name: "6-Broschüren (Mappe Häusliche Gewalt)",
+    path: "",
+    selected: false
+  },
+
+      {
+    id: 51,
+    name: "1-FiaZ Formular 1 (Mappe FiaZ/FUD)",
+    path: "",
+    selected: false
+  },
+
+      {
+    id: 52,
+    name: "2-FiaZ Formular 2 (Mappe FiaZ/FUD)",
+    path: "",
+    selected: false
+  },
+
+      {
+    id: 53,
+    name: "3-Vorläufige Abnahme Führerausweis (Mappe FiaZ/FUD)",
+    path: "",
+    selected: false
+  },
+
+      {
+    id: 54,
+    name: "4-finanzielle Verhältnisse (Mappe FiaZ/FUD)",
+    path: "V:\Zusammengefasste Vorlagen\Pol Einvernahme Beschuldigter finanz. Verhält. [Druckvorlage].dotx",
+    selected: false
+  },
+
+        {
+    id: 55,
+    name: "5-mündliche Rechtsbelehrung (Mappe FiaZ/FUD)",
+    path: "V:\Lupol\Beiblatt Rechtsbelehrung mündliche Einvernahme.pdf",
+    selected: false
+  },
 ];
 
 // ===================================
