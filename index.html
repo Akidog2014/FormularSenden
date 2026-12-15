@@ -354,6 +354,8 @@ function createPDF() {
 
   const selected = getSelected();
 
+  console.log(fileLink(selected[0].path));
+  
   if (!selected.length) {
     alert("Bitte zuerst Formulare auswählen.");
     return null;
