@@ -127,6 +127,23 @@ footer {
 <header>
   <h1>📋 Formular Manager</h1>
   <p>Dokumente auswählen und versenden</p>
+
+  <input
+    type="search"
+    id="searchInput"
+    placeholder="🔍 Formulare suchen..."
+    oninput="render()"
+    style="
+      width:100%;
+      max-width:500px;
+      padding:14px;
+      margin-top:20px;
+      border:0;
+      border-radius:8px;
+      font-size:16px;
+      outline:none;
+    "
+  >
 </header>
 
 <main>
@@ -230,14 +247,23 @@ const forms = [
 // ===================================
 // FORMULARLISTE ANZEIGEN
 // ===================================
-
 function render() {
 
   const list = document.getElementById("formList");
 
   list.innerHTML = "";
 
-  forms.forEach(form => {
+  const searchTerm = document
+    .getElementById("searchInput")
+    .value
+    .toLowerCase()
+    .trim();
+
+  const filteredForms = forms.filter(form =>
+    form.name.toLowerCase().includes(searchTerm)
+  );
+
+  filteredForms.forEach(form => {
 
     const row = document.createElement("div");
     row.className = "form-row";
@@ -367,7 +393,7 @@ function createPDF() {
       y = 25;
     }
 
-    const label = (index + 1) + ". " + form.name;
+    const label = form.name;
 
     doc.setFont("helvetica", "bold");
     doc.setFontSize(12);
