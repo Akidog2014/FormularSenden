@@ -149,37 +149,9 @@ footer {
 
 <section class="card">
 
-  <h2>E-Mail versenden</h2>
-
-  <label for="recipient">
-    Empfänger (optional)
-  </label>
-
-  <input
-    id="recipient"
-    type="email"
-    placeholder="empfaenger@firma.ch"
-    style="width:100%;padding:12px;margin:10px 0"
-  >
-
-  <label for="subject">
-    Betreff
-  </label>
-
-  <input
-    id="subject"
-    value="Gewünschte Formulare"
-    style="width:100%;padding:12px;margin:10px 0"
-  >
-
   <button class="mail" onclick="sendMail()">
     ✉️ E-Mail erstellen
   </button>
-
-  <p class="muted">
-    Es wird automatisch eine PDF-Dokumentenübersicht
-    erstellt und als E-Mail-Anhang übergeben.
-  </p>
 
 </section>
 
@@ -449,12 +421,8 @@ async function sendMail() {
     return;
   }
 
-  const subject =
-    document.getElementById("subject").value;
-
-  const recipient =
-    document.getElementById("recipient").value.trim();
-
+const subject = "Gewünschte Formulare";
+const recipient = "";
   const doc = createPDF();
 
   if (!doc) return;
