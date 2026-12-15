@@ -200,7 +200,7 @@ const forms = [
   {
     id: 1,
     name: "1-Formular Antragsdelikte",
-    path: "V:\Zusammengefasste Vorlagen\Formular für Antragsdelikte_ab 01.01.2026.docx",
+    path: "V:\\Zusammengefasste Vorlagen\\Formular für Antragsdelikte_ab 01.01.2026.docx",
     selected: false
   },
 
@@ -670,19 +670,19 @@ function getSelected() {
 // ===================================
 // WINDOWS DATEIPFAD IN LINK UMWANDELN
 // ===================================
-
 function fileLink(path) {
+
+  if (!path) return "";
 
   const normalized = path.replace(/\\/g, "/");
 
-  const parts = normalized.split("/");
+  const drive = normalized.substring(0, 2);
+  const rest = normalized.substring(2);
 
-  const drive = parts.shift();
-
-  return "file:///" + drive + "/" +
-    parts.map(part =>
-      encodeURIComponent(part)
-    ).join("/");
+  return "file:///" + drive +
+    rest.split("/")
+      .map(part => encodeURIComponent(part))
+      .join("/");
 
 }
 
