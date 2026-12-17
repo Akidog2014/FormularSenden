@@ -201,48 +201,47 @@ const forms = [
   { id: 13, name: "9-AgP Formular (Abgängige Person)", path: "V:\\Anleitungen\\AgP\\AgP Meldeformular Polizei.dotx", selected: false },
   { id: 14, name: "9-Öffentlichkeitsfahndung Ermächtigung", path: "V:\\Anleitungen\\AgP\\Öffentlichgkeitsfahndung Ermächtigung.dotx", selected: false },
   { id: 15, name: "10-Entbindungserklärung Arztgeheimnis", path: "V:\\Zusammengefasste Vorlagen\\Entbindungserklärung Arztgeheimnis.dotx", selected: false },
-  { id: 16, name: "14-Sicherstellung Fahrzeug", path: "", selected: false },
+  { id: 16, name: "14-Sicherstellung Fahrzeug", path: "", type: "Ist ein Formularblock", selected: false },
   { id: 17, name: "15-Beschlagnahmung Waffen", path: "", selected: false },
   { id: 18, name: "16-Beschlagnahmung Waffen", path: "V:\\Zusammengefasste Vorlagen\\Verzichtserklaerung.pdf", selected: false },
   { id: 19, name: "17-Mikrospurenblatt", path: "V:\\Lupol\\Mikrospurenblatt [08.24].dotx", selected: false },
   { id: 20, name: "18-EUP", path: "V:\\Lupol\\DNA Kontaktzonen an Kleidern [04.13].dotx", selected: false },
   { id: 21, name: "19-DNA Kontaktzonen", path: "V:\\Lupol\\DNA Kontaktzonen an Kleidern [04.13].dotx", selected: false },
   { id: 22, name: "20-Fehlalarme Formular", path: "V:\\Lupol\\Hinweis Fehlalarm.dotx", selected: false },
-  { id: 23, name: "21-Diverse Ablaufschme B-/C-Terror", path: "", selected: false },
+  { id: 23, name: "21-Diverse Ablaufschme B-/C-Terror", path: "", type: "Ist ein Dokument aus dem Intranet", selected: false },
   { id: 24, name: "22-Sicherstellung von Gegenständen", path: "V:\\Lupol\\Sicherstellung von Gegenständen.pdf", selected: false },
-  { id: 25, name: "25-Sicherstellung Datenträger", path: "", selected: false },
-  { id: 26, name: "26-ETC-Fromulare", path: "", selected: false },
+  { id: 25, name: "25-Sicherstellung Datenträger", path: "", type: "Ist ein Formularblock", selected: false },
+  { id: 26, name: "26-ETC-Fromulare", path: "", type: "Ist ein Formularblock", selected: false },
   { id: 27, name: "27-BM-Verzichtserklärung", path: "V:\\Lupol\\Verzichtserklärung geringfügige Menge Cannabis.pdf", selected: false },
   { id: 28, name: "28-IES-Formulare", path: "G:\\Pol Reg Em\\NEU\\Region Emmen\\Fahrzeuge\\Pil 231\\IES-Formulare (Personendaten).pdf", selected: false },
-  { id: 29, name: "29-Mängelliste", path: "", selected: false },
-  { id: 30, name: "30-Hinweiszettel", path: "", selected: false },
-  { id: 31, name: "31-Sitzüberzug (Spurenschutz)", path: "", selected: false },
+  { id: 29, name: "29-Mängelliste", path: "", type: "Ist ein Formularblock", selected: false },
+  { id: 30, name: "30-Hinweiszettel", path: "", type: "Ist ein Formularblock", selected: false },
+  { id: 31, name: "31-Sitzüberzug (Spurenschutz)", path: "", type: "Kann bei der Garage bestellt werden", selected: false },
   { id: 32, name: "32-Einsatzunterstützungsjournale", path: "G:\\Pol Reg Em\\NEU\\Region Emmen\\Fahrzeuge\\Pil 231\\Unterlagen für Fahrzeug.pdf", selected: false },
   { id: 33, name: "33-Verzichtserklärung Alkohol", path: "V:\\Lupol\\Verzichtserklärung Alkohol.dotx", selected: false },
-  { id: 34, name: "34-Etiketten UWE", path: "", selected: false },
+  { id: 34, name: "34-Etiketten UWE", path: "", type: "Können beim RM bestellt werden", selected: false },
   { id: 35, name: "35-Broschüre EBD", path: "", selected: false },
-  { id: 36, name: "1-Durchsuchung- und Beschlagnahmeprotokoll (HD-Mappe)", path: "", selected: false },
-  { id: 37, name: "2-Verzeichnis der Beschlagnahmungen (HD-Mappe)", path: "", selected: false },
-  { id: 38, name: "3-Verzeichnis der Zufallsfunde (HD-Mappe)", path: "", selected: false },
-  { id: 39, name: "4-Amtliches Siegel (HD-Mappe)", path: "", selected: false },
-  { id: 40, name: "5-Elcosafe (HD-Mappe)", path: "", selected: false },
-  { id: 41, name: "5-Elcosafe (HD-Mappe)", path: "", selected: false },
-  { id: 42, name: "6-Etiketten farbig (HD-Mappe)", path: "", selected: false },
-  { id: 43, name: "7-Minigrip div. (HD-Mappe)", path: "", selected: false },
-  { id: 44, name: "8-Siegelungsetiketten (HD-Mappe)", path: "", selected: false },
-  { id: 45, name: "9-Rechtsbelehrung Hausdurchsuchung (HD-Mappe)", path: "V:\\Lupol\\Rechtsbelehrung Hausdurchsuchung [Handformular].dotx", selected: false },
-  { id: 46, name: "10-Ladekabel (HD-Mappe)", path: "", selected: false },
-  { id: 47, name: "1-Interventionsbericht (Mappe Häusliche Gewalt)", path: "V:\\Zusammengefasste Vorlagen\\Häusliche Gewalt - Interventionsbericht.dotx", selected: false },
-  { id: 48, name: "2-OHG (Mappe Häusliche Gewalt)", path: "V:\\Zusammengefasste Vorlagen\\OHG_deutsch.pdf", selected: false },
-  { id: 49, name: "3-Meldeformular Opferhilfe (Mappe Häusliche Gewalt)", path: "V:\\Zusammengefasste Vorlagen\\OHG_Meldeformular.dotx", selected: false },
-  { id: 50, name: "4-Wegweisung und Betretungsverbot (Mappe Häusliche Gewalt)", path: "V:\\Zusammengefasste Vorlagen\\Häusliche Gewalt - Wegweisung und Betretungsverbot.dotx", selected: false },
-  { id: 51, name: "5-Checklisten (Mappe Häusliche Gewalt)", path: "", selected: false },
-  { id: 52, name: "6-Broschüren (Mappe Häusliche Gewalt)", path: "", selected: false },
-  { id: 53, name: "1-FiaZ Formular 1 (Mappe FiaZ/FUD)", path: "", selected: false },
-  { id: 54, name: "2-FiaZ Formular 2 (Mappe FiaZ/FUD)", path: "", selected: false },
-  { id: 55, name: "3-Vorläufige Abnahme Führerausweis (Mappe FiaZ/FUD)", path: "", selected: false },
-  { id: 56, name: "4-finanzielle Verhältnisse (Mappe FiaZ/FUD)", path: "V:\\Zusammengefasste Vorlagen\\Pol Einvernahme Beschuldigter finanz. Verhält. [Druckvorlage].dotx", selected: false },
-  { id: 57, name: "5-mündliche Rechtsbelehrung (Mappe FiaZ/FUD)", path: "V:\\Lupol\\Beiblatt Rechtsbelehrung mündliche Einvernahme.pdf", selected: false }
+  { id: 36, name: "1-Durchsuchung- und Beschlagnahmeprotokoll (HD-Mappe)", path: "", category: "HD-Mappe", type: "Ist ein Formularblock", selected: false},
+  { id: 37, name: "2-Verzeichnis der Beschlagnahmungen (HD-Mappe)", path: "", category: "HD-Mappe", type: "Ist ein Formularblock", selected: false },
+  { id: 38, name: "3-Verzeichnis der Zufallsfunde (HD-Mappe)", path: "", category: "HD-Mappe", type: "Ist ein Formularblock", selected: false },
+  { id: 39, name: "4-Amtliches Siegel (HD-Mappe)", path: "", category: "HD-Mappe", type: "Kann im RM bestellt werden", selected: false },
+  { id: 40, name: "5-Elcosafe (HD-Mappe)", path: "", category: "HD-Mappe", type: "Kann im RM bestellt werden", selected: false },
+  { id: 41, name: "6-Etiketten farbig (HD-Mappe)", path: "", category: "HD-Mappe", type: "Kann im RM bestellt werden", selected: false },
+  { id: 42, name: "7-Minigrip div. (HD-Mappe)", path: "", category: "HD-Mappe", type: "Können im RM bestellt werden", selected: false },
+  { id: 43, name: "8-Siegelungsetiketten (HD-Mappe)", path: "", category: "HD-Mappe", type: "Können im RM bestellt werden", selected: false },
+  { id: 44, name: "9-Rechtsbelehrung Hausdurchsuchung (HD-Mappe)", path: "V:\\Lupol\\Rechtsbelehrung Hausdurchsuchung [Handformular].dotx", category: "HD-Mappe", selected: false },
+  { id: 45, name: "10-Ladekabel (HD-Mappe)", path: "", category: "HD-Mappe", type: "Können im RM bestellt werden", selected: false },
+  { id: 46, name: "1-Interventionsbericht (Mappe Häusliche Gewalt)", path: "V:\\Zusammengefasste Vorlagen\\Häusliche Gewalt - Interventionsbericht.dotx", category: "HG-Mappe", selected: false },
+  { id: 47, name: "2-OHG (Mappe Häusliche Gewalt)", path: "V:\\Zusammengefasste Vorlagen\\OHG_deutsch.pdf", category: "HG-Mappe", selected: false },
+  { id: 48, name: "3-Meldeformular Opferhilfe (Mappe Häusliche Gewalt)", path: "V:\\Zusammengefasste Vorlagen\\OHG_Meldeformular.dotx", category: "HG-Mappe", selected: false },
+  { id: 40, name: "4-Wegweisung und Betretungsverbot (Mappe Häusliche Gewalt)", path: "V:\\Zusammengefasste Vorlagen\\Häusliche Gewalt - Wegweisung und Betretungsverbot.dotx", category: "HG-Mappe", selected: false },
+  { id: 50, name: "5-Checklisten (Mappe Häusliche Gewalt)", path: "", category: "HG-Mappe", selected: false },
+  { id: 51, name: "6-Broschüren (Mappe Häusliche Gewalt)", path: "", category: "HG-Mappe", type: "Können bei der Prävention bestellt werden", selected: false },
+  { id: 52, name: "1-FiaZ Formular 1 (Mappe FiaZ/FUD)", path: "", category: "FiaZ/FUD-Mappe", type: "Ist ein Formularblock", selected: false },
+  { id: 53, name: "2-FiaZ Formular 2 (Mappe FiaZ/FUD)", path: "", category: "FiaZ/FUD-Mappe", type: "Ist ein Formularblock", selected: false },
+  { id: 54, name: "3-Vorläufige Abnahme Führerausweis (Mappe FiaZ/FUD)", path: "", category: "FiaZ/FUD-Mappe", type: "Ist ein Formularblock", selected: false },
+  { id: 55, name: "4-finanzielle Verhältnisse (Mappe FiaZ/FUD)", path: "V:\\Zusammengefasste Vorlagen\\Pol Einvernahme Beschuldigter finanz. Verhält. [Druckvorlage].dotx", category: "FiaZ/FUD-Mappe", selected: false },
+  { id: 56, name: "5-mündliche Rechtsbelehrung (Mappe FiaZ/FUD)", path: "V:\\Lupol\\Beiblatt Rechtsbelehrung mündliche Einvernahme.pdf", category: "FiaZ/FUD-Mappe", selected: false }
 
 ];
 
@@ -280,20 +279,33 @@ function render() {
     });
 
     const details = document.createElement("div");
-    details.className = "details";
+details.className = "details";
 
-    const title = document.createElement("strong");
-    title.textContent = form.name;
+// Kategorie anzeigen
+if (form.category) {
+  const category = document.createElement("small");
+  category.textContent = form.category;
+  category.style.fontWeight = "bold";
+  category.style.color = "#183b60";
+  details.append(category);
+}
 
-    const fileType = document.createElement("small");
+// Formularname anzeigen
+const title = document.createElement("strong");
+title.textContent = form.name;
 
-    fileType.textContent = !form.path
-      ? "Noch kein Dateipfad hinterlegt"
-      : form.path.toLowerCase().endsWith(".pdf")
-        ? "PDF-Dokument"
-        : "Word-Dokument";
+// Dokumententyp anzeigen
+const fileType = document.createElement("small");
 
-    details.append(title, fileType);
+fileType.textContent = form.type
+  ? form.type
+  : !form.path
+    ? "Noch kein Dateipfad hinterlegt"
+    : form.path.toLowerCase().endsWith(".pdf")
+      ? "PDF-Dokument"
+      : "Word-Dokument";
+
+details.append(title, fileType);
     row.append(checkbox, details);
     list.append(row);
 
